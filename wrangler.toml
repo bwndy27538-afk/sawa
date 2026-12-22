@@ -1,0 +1,37 @@
+name = "sawa"
+main = "worker/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sawa-db"
+database_id = "3934b275-d61f-470e-bdd8-34775edad038"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "RoomHub"
+
+[[durable_objects.bindings]]
+name = "USERS"
+class_name = "UserHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RoomHub"]
+
+[[durable_objects.bindings]]
+name = "LOBBY"
+class_name = "Lobby"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["UserHub"]
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["Lobby"]
